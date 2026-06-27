@@ -18,7 +18,13 @@ import com.oheers.fish.messages.abstracted.EMFMessage;
 import com.oheers.fish.permissions.AdminPerms;
 import com.oheers.fish.permissions.UserPerms;
 import com.oheers.fish.selling.SellHelper;
+import com.oheers.fish.selling.WorthNBT;
+import com.oheers.fish.api.economy.Economy;
+import com.oheers.fish.FishUtils;
+import com.oheers.fish.fishing.items.Fish;
 import dev.jorel.commandapi.CommandAPICommand;
+import org.bukkit.inventory.ItemStack;
+import java.util.Optional;
 import dev.jorel.commandapi.arguments.MultiLiteralArgument;
 import org.bukkit.entity.Player;
 
@@ -44,6 +50,7 @@ public class MainCommand {
                         getSellAll(),
                         getApplyBaits(),
                         getJournal(),
+                        getWorth(),
                         new AdminCommand(adminName).getCommand()
                 )
                 .executesPlayer(info -> {
@@ -201,6 +208,34 @@ public class MainCommand {
                 }
                 Rarity rarity = info.args().getUnchecked("rarity"); // This is allowed to be null.
                 new FishJournalGui(info.sender(), rarity).open();
+            });
+    }
+
+    private CommandAPICommand getWorth() {
+        return new CommandAPICommand("worth")
+            .withPermission(UserPerms.WORTH)
+            .executesPlayer(info -> {
+                Player player = info.sender();
+                ItemStack heldItem = player.getInventory().getItemInMainHand();
+
+                Fish fish = FishUtils.getFish(heldItem);
+                if (fish == null) {
+                    ConfigMessage.FISH_WORTH_NOT_HOLDING.getMessage().send(player);
+                    return;
+                }
+
+                Optional<Double> worth = WorthNBT.getValue(fish);
+                if (worth.isEmpty()) {
+                    ConfigMessage.FISH_WORTH_NOT_HOLDING.getMessage().send(player);
+                    return;
+                }
+
+                EMFMessage message = ConfigMessage.FISH_WORTH.getMessage();
+                message.setFishCaught(fish.getName());
+                message.setRarity(fish.getRarity().getId());
+                message.setLength(fish.getLength());
+                message.setSellPrice(Economy.getInstance().getWorthFormat(worth.get(), true));
+                message.send(player);
             });
     }
 

@@ -84,6 +84,8 @@ public enum ConfigMessage {
     FISHERMAN_LORE(PrefixType.NONE, "fisherman-lore"),
     LENGTH_LORE(PrefixType.NONE, "length-lore"),
     FISH_SALE(PrefixType.DEFAULT, "fish-sale"),
+    FISH_WORTH(PrefixType.DEFAULT, "fish-worth"),
+    FISH_WORTH_NOT_HOLDING(PrefixType.ERROR, "fish-worth-not-holding"),
     NO_SELLABLE_FISH(PrefixType.ERROR, "no-sellable-fish"),
     HELP_FORMAT(
         PrefixType.DEFAULT,
@@ -103,6 +105,7 @@ public enum ConfigMessage {
     HELP_GENERAL_SELLALL(PrefixType.DEFAULT, "help-general.sellall"),
     HELP_GENERAL_APPLYBAITS(PrefixType.DEFAULT, "help-general.applybaits"),
     HELP_GENERAL_JOURNAL(PrefixType.DEFAULT, "help-general.journal"),
+    HELP_GENERAL_WORTH(PrefixType.DEFAULT, "help-general.worth"),
     HELP_ADMIN_TITLE(
         PrefixType.ADMIN,
         "help-admin.title"

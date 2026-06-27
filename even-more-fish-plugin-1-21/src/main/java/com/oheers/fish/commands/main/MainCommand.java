@@ -12,6 +12,7 @@ import com.oheers.fish.commands.admin.AdminCommand;
 import com.oheers.fish.commands.main.subcommand.JournalSubcommand;
 import com.oheers.fish.commands.main.subcommand.ShopSubcommand;
 import com.oheers.fish.commands.main.subcommand.ToggleSubcommand;
+import com.oheers.fish.commands.main.subcommand.WorthSubcommand;
 import com.oheers.fish.competition.Competition;
 import com.oheers.fish.config.MainConfig;
 import com.oheers.fish.gui.guis.ApplyBaitsGui;
@@ -56,6 +57,7 @@ public class MainCommand extends MainCommandProvider<CommandNode<CommandSourceSt
             .then(top())
             .then(sellAll())
             .then(applyBaits())
+            .then(worth())
             .build();
     }
 
@@ -154,6 +156,11 @@ public class MainCommand extends MainCommandProvider<CommandNode<CommandSourceSt
                 new ApplyBaitsGui(player, null).open();
                 return 1;
             });
+    }
+
+    @Override
+    public @NotNull ArgumentBuilder<CommandSourceStack, ?> worth() {
+        return new WorthSubcommand(worthName()).get();
     }
 
 }

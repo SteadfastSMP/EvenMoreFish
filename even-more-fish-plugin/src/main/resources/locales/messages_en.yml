@@ -119,6 +119,10 @@ time-alert: <white>There is {time_formatted} left on the competition for {type}
 
 # The message sent to players when they've sold their fish in the /emf shop
 fish-sale: <white>You've sold <green>{amount} <white>fish for <green>{sell-price}<white>.
+# The message sent to players when they check the worth of a held fish
+fish-worth: <white>Your <b>{rarity}</b> {fish} <white>({length}cm) is worth <green>{sell-price}<white>.
+# The message sent to players when they're not holding a fish
+fish-worth-not-holding: <white>You must be holding a fish to check its worth!
 # The message sent to players when they attempt to sell and there are no sellable fish
 no-sellable-fish: <white>You have nothing to sell!
 
@@ -138,6 +142,7 @@ help-general:
   next: "[noPrefix]Shows when the next competition will start."
   applybaits: "[noPrefix]Apply baits to your fishing rod."
   journal: "[noPrefix]View a journal of caught fish and their stats."
+  worth: "[noPrefix]Check the value of the fish you're holding."
 
 help-list:
   fish: "[noPrefix]Display all fish in a specific rarity."

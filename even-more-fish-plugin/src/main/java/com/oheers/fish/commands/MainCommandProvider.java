@@ -23,7 +23,8 @@ public abstract class MainCommandProvider<C, A> {
         .addEntry(MainConfig.getInstance().getJournalSubCommandName(), ConfigMessage.HELP_GENERAL_JOURNAL::getMessage, UserPerms.JOURNAL)
         .addEntry(MainConfig.getInstance().getNextSubCommandName(), ConfigMessage.HELP_GENERAL_NEXT::getMessage, UserPerms.NEXT)
         .addEntry(MainConfig.getInstance().getToggleSubCommandName(), ConfigMessage.HELP_GENERAL_TOGGLE::getMessage, UserPerms.TOGGLE)
-        .addEntry(MainConfig.getInstance().getShopSubCommandName(), ConfigMessage.HELP_GENERAL_SHOP::getMessage, UserPerms.SHOP);
+        .addEntry(MainConfig.getInstance().getShopSubCommandName(), ConfigMessage.HELP_GENERAL_SHOP::getMessage, UserPerms.SHOP)
+        .addEntry("worth", ConfigMessage.HELP_GENERAL_WORTH::getMessage, UserPerms.WORTH);
 
     public abstract @NotNull C get();
 
@@ -89,6 +90,12 @@ public abstract class MainCommandProvider<C, A> {
 
     protected @NotNull String applyBaitsName() {
         return MainConfig.getInstance().getApplyBaitsSubCommandName();
+    }
+
+    protected abstract @NotNull A worth();
+
+    protected @NotNull String worthName() {
+        return "worth";
     }
 
     public static void sendHelpMessage(CommandSender sender) {
